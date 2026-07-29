@@ -1,0 +1,601 @@
+/* Smart WP Migration — admin UI
+   Standard followed: classic WP-admin plugin dashboard (tabs + white boxed
+   cards on the default admin canvas + functional blue/red action buttons),
+   in the spirit of UpdraftPlus's Backup/Restore screen. */
+
+.sfb-wrap {
+	--sfb-text: #1d2327;
+	--sfb-text-muted: #646970;
+	--sfb-border: #dcdcde;
+	--sfb-blue: #2271b1;
+	--sfb-blue-hover: #135e96;
+	--sfb-danger: #d63638;
+	--sfb-danger-hover: #b32d2e;
+	--sfb-success: #00a32a;
+	--sfb-radius: 4px;
+	max-width: 960px;
+	margin: 20px 20px 40px 0;
+	color: var(--sfb-text);
+}
+
+.sfb-wrap * {
+	box-sizing: border-box;
+}
+
+/* Header */
+
+.sfb-header {
+	margin-bottom: 16px;
+}
+
+.sfb-header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 23px;
+	font-weight: 400;
+	line-height: 1.3;
+	color: var(--sfb-text);
+}
+
+.sfb-header p {
+	margin: 4px 0 0;
+	color: var(--sfb-text-muted);
+	font-size: 13px;
+}
+
+/* Tabs — classic WP nav-tab bar */
+
+.sfb-tabs {
+	display: flex;
+	border-bottom: 1px solid var(--sfb-border);
+	margin-bottom: 20px;
+}
+
+.sfb-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 16px;
+	margin-bottom: -1px;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	color: var(--sfb-text-muted);
+	background: #f0f0f1;
+	border: 1px solid var(--sfb-border);
+	border-bottom: none;
+	border-radius: 3px 3px 0 0;
+	margin-right: 4px;
+}
+
+.sfb-tab:hover {
+	color: var(--sfb-text);
+}
+
+.sfb-tab.is-active {
+	background: #fff;
+	color: var(--sfb-text);
+	font-weight: 600;
+	border-bottom: 1px solid #fff;
+}
+
+.sfb-tab .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* Notices */
+
+.sfb-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 14px;
+	background: #fff;
+	border-left: 4px solid var(--sfb-border);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+	margin-bottom: 16px;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.sfb-notice.is-success {
+	border-left-color: var(--sfb-success);
+}
+
+.sfb-notice.is-error {
+	border-left-color: var(--sfb-danger);
+}
+
+.sfb-notice.is-success .dashicons {
+	color: var(--sfb-success);
+}
+
+.sfb-notice.is-error .dashicons {
+	color: var(--sfb-danger);
+}
+
+.sfb-notice .dashicons {
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+/* Cards — white boxes on the WP admin canvas */
+
+.sfb-card {
+	background: #fff;
+	border: 1px solid var(--sfb-border);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+	padding: 20px 24px;
+	margin-bottom: 20px;
+}
+
+.sfb-card h2 {
+	margin: 0 0 4px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--sfb-text);
+}
+
+.sfb-card-title-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.sfb-card-title-row h2 {
+	margin: 0;
+}
+
+.sfb-badge-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: var(--sfb-danger);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.sfb-card-description {
+	margin: 0 0 18px;
+	color: var(--sfb-text-muted);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.sfb-card-description code {
+	background: #f0f0f1;
+	padding: 1px 5px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+/* Buttons */
+
+.sfb-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border-radius: 3px;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	border: 1px solid var(--sfb-border);
+	cursor: pointer;
+	background: #f6f7f7;
+	color: var(--sfb-text);
+	line-height: 1.4;
+}
+
+.sfb-btn:hover {
+	background: #f0f0f1;
+}
+
+.sfb-btn:active {
+	transform: translateY(1px);
+}
+
+.sfb-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.sfb-btn-primary {
+	background: var(--sfb-blue);
+	border-color: var(--sfb-blue);
+	color: #fff;
+}
+
+.sfb-btn-primary:hover {
+	background: var(--sfb-blue-hover);
+	border-color: var(--sfb-blue-hover);
+	color: #fff;
+}
+
+.sfb-btn-outline {
+	background: #fff;
+}
+
+.sfb-btn-danger {
+	background: var(--sfb-danger);
+	border-color: var(--sfb-danger);
+	color: #fff;
+}
+
+.sfb-btn-danger:hover {
+	background: var(--sfb-danger-hover);
+	border-color: var(--sfb-danger-hover);
+	color: #fff;
+}
+
+.sfb-btn-icon-only {
+	padding: 7px 9px;
+}
+
+/* Schedule form (Automatic backups) */
+
+.sfb-schedule-fields {
+	display: flex;
+	align-items: flex-end;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.sfb-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.sfb-field-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--sfb-text-muted);
+}
+
+.sfb-field select,
+.sfb-field input[type="number"] {
+	border: 1px solid var(--sfb-border);
+	border-radius: 3px;
+	padding: 6px 8px;
+	font-size: 13px;
+	min-width: 140px;
+}
+
+.sfb-field input[type="number"] {
+	min-width: 80px;
+}
+
+/* Backup list — table, matching the classic "Existing Backups" layout */
+
+.sfb-backup-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.sfb-backup-table th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--sfb-text-muted);
+	text-transform: uppercase;
+	letter-spacing: .02em;
+	padding: 0 10px 10px;
+	border-bottom: 1px solid var(--sfb-border);
+}
+
+.sfb-backup-table td {
+	padding: 12px 10px;
+	border-bottom: 1px solid var(--sfb-border);
+	font-size: 13px;
+	vertical-align: middle;
+}
+
+.sfb-backup-table tr:last-child td {
+	border-bottom: none;
+}
+
+.sfb-backup-name {
+	font-weight: 600;
+	color: var(--sfb-text);
+	overflow-wrap: anywhere;
+}
+
+.sfb-backup-meta {
+	font-size: 12px;
+	color: var(--sfb-text-muted);
+	margin-top: 2px;
+}
+
+.sfb-backup-actions {
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+}
+
+.sfb-pill-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	max-width: 260px;
+}
+
+.sfb-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px;
+	background: #f6f7f7;
+	border: 1px solid var(--sfb-border);
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--sfb-text);
+	white-space: nowrap;
+}
+
+.sfb-pill-muted {
+	color: var(--sfb-text-muted);
+}
+
+.sfb-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 30px 20px;
+	color: var(--sfb-text-muted);
+}
+
+.sfb-empty-state .dashicons {
+	font-size: 30px;
+	width: 30px;
+	height: 30px;
+	color: var(--sfb-border);
+	margin-bottom: 8px;
+}
+
+/* Component picker (Export tab) */
+
+.sfb-components {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.sfb-component {
+	position: relative;
+	cursor: pointer;
+}
+
+.sfb-component-input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.sfb-component-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 12px;
+	background: #f6f7f7;
+	border: 1px solid var(--sfb-border);
+	border-radius: 3px;
+	height: 100%;
+}
+
+.sfb-component-card .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: var(--sfb-text-muted);
+}
+
+.sfb-component-title {
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--sfb-text);
+	line-height: 1.4;
+}
+
+.sfb-component-input:checked ~ .sfb-component-card {
+	background: #fff;
+	border-color: var(--sfb-blue);
+	box-shadow: inset 0 0 0 1px var(--sfb-blue);
+}
+
+.sfb-component-input:checked ~ .sfb-component-card .dashicons {
+	color: var(--sfb-blue);
+}
+
+.sfb-component-input:focus-visible ~ .sfb-component-card {
+	outline: 2px solid var(--sfb-blue);
+	outline-offset: 1px;
+}
+
+/* Import dropzone */
+
+.sfb-dropzone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 6px;
+	padding: 34px 20px;
+	background: #f6f7f7;
+	border: 1px dashed var(--sfb-border);
+	border-radius: 3px;
+	margin-bottom: 18px;
+	transition: border-color .15s ease, background .15s ease;
+}
+
+.sfb-dropzone.is-dragover {
+	border-color: var(--sfb-blue);
+	border-style: solid;
+	background: #f0f6fc;
+}
+
+.sfb-dropzone .dashicons {
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+	color: var(--sfb-blue);
+	margin-bottom: 4px;
+}
+
+.sfb-dropzone-title {
+	font-weight: 500;
+	font-size: 13px;
+}
+
+.sfb-dropzone-hint {
+	font-size: 12px;
+	color: var(--sfb-text-muted);
+}
+
+.sfb-dropzone input[type="file"] {
+	margin-top: 10px;
+	font-size: 12px;
+}
+
+.sfb-hint {
+	font-size: 12px;
+	color: var(--sfb-text-muted);
+}
+
+/* Progress overlay */
+
+#sfb-progress-overlay {
+	display: none;
+	background: #fff;
+	border: 1px solid var(--sfb-border);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+	padding: 16px 20px;
+	margin-bottom: 20px;
+}
+
+.sfb-progress-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+#sfb-progress-message {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--sfb-text);
+}
+
+#sfb-progress-percent {
+	font-size: 12px;
+	color: var(--sfb-text-muted);
+	font-variant-numeric: tabular-nums;
+	flex-shrink: 0;
+}
+
+.sfb-progress-track {
+	background: #f0f0f1;
+	border-radius: 999px;
+	overflow: hidden;
+	height: 10px;
+}
+
+#sfb-progress-bar {
+	height: 100%;
+	width: 0%;
+	background: var(--sfb-blue);
+	transition: width .35s ease, background .3s ease;
+}
+
+#sfb-progress-bar.is-complete {
+	background: var(--sfb-success);
+}
+
+/* Modal */
+
+#sfb-restore-modal {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, .5);
+	z-index: 100000;
+	align-items: center;
+	justify-content: center;
+}
+
+.sfb-modal-box {
+	background: #fff;
+	width: 100%;
+	max-width: 420px;
+	border-radius: 4px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, .2);
+	padding: 24px;
+}
+
+.sfb-modal-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	background: #fcf0f1;
+	color: var(--sfb-danger);
+	margin-bottom: 14px;
+}
+
+.sfb-modal-box p {
+	margin: 0 0 10px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--sfb-text-muted);
+}
+
+.sfb-modal-components {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 4px 0 10px;
+	padding: 12px 14px;
+	background: #f6f7f7;
+	border: 1px solid var(--sfb-border);
+	border-radius: 3px;
+	max-height: 180px;
+	overflow-y: auto;
+}
+
+.sfb-modal-components label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: var(--sfb-text);
+	cursor: pointer;
+}
+
+#sfb-restore-modal-message {
+	font-weight: 600;
+	color: var(--sfb-text);
+	font-size: 14px;
+}
+
+.sfb-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 18px;
+}
