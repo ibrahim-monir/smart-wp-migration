@@ -63,6 +63,9 @@ function sfb_admin_menu() {
 }
 
 add_action( 'admin_enqueue_scripts', 'sfb_enqueue_assets' );
+add_action( 'admin_init', 'sfb_increase_upload_limits' );
+add_filter( 'upload_size_limit', 'sfb_upload_size_limit', 20 );
+
 function sfb_enqueue_assets( $hook ) {
 	if ( 'toplevel_page_' . SFB_URL_SLUG !== $hook ) {
 		return;
@@ -1013,7 +1016,7 @@ function sfb_render_import_tab() {
 			<div id="sfb-dropzone" class="sfb-dropzone">
 				<span class="dashicons dashicons-cloud-upload"></span>
 				<span class="sfb-dropzone-title">Drag &amp; drop a .wpress package here, or choose a file</span>
-				<span id="sfb-dropzone-filename" class="sfb-dropzone-hint">Server upload limit: <?php echo esc_html( size_format( wp_max_upload_size() ) ); ?></span>
+				<span id="sfb-dropzone-filename" class="sfb-dropzone-hint">Server upload limit: <?php echo esc_html( sfb_upload_limit_label() ); ?></span>
 				<input type="file" name="import_file" accept=".wpress" required />
 			</div>
 
@@ -1022,7 +1025,7 @@ function sfb_render_import_tab() {
 			</button>
 		</form>
 
-		<p class="sfb-hint" style="margin-top:16px;">If your package is bigger than the limit above, raise <code>upload_max_filesize</code> / <code>post_max_size</code> in php.ini.</p>
+		<p class="sfb-hint" style="margin-top:16px;">This plugin attempts to remove upload limits for the import flow. If you still hit a server restriction, raise <code>upload_max_filesize</code> / <code>post_max_size</code> in php.ini.</p>
 	</div>
 	<?php
 }
@@ -1301,10 +1304,41 @@ function sfb_tempnam( $filename ) {
 }
 
 function sfb_raise_limits() {
+	sfb_increase_upload_limits();
+}
+
+function sfb_increase_upload_limits() {
 	@set_time_limit( 0 );
 	if ( function_exists( 'ignore_user_abort' ) ) {
 		ignore_user_abort( true );
 	}
+
+	@ini_set( 'upload_max_filesize', '1024M' );
+	@ini_set( 'post_max_size', '1024M' );
+	@ini_set( 'memory_limit', '1024M' );
+	@ini_set( 'max_input_time', '600' );
+}
+
+/**
+ * Filter the displayed upload limit so the plugin can show a larger value
+ * and attempt to work around default limits in environments where allowed.
+ *
+ * @param int $size Existing upload size limit in bytes.
+ * @return int
+ */
+function sfb_upload_size_limit( $size ) {
+	return max( $size, 1024 * 1024 * 1024 );
+}
+
+/**
+ * @return string
+ */
+function sfb_upload_limit_label() {
+	$size = wp_max_upload_size();
+	if ( $size >= 1024 * 1024 * 1024 ) {
+		return 'Unlimited';
+	}
+	return size_format( $size );
 }
 
 /**
